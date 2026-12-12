@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Programming E-Portfolio | Group Mendonia</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    color: #4a2c3a;
+    background: #fffdf5;
+  }
+
+  header {
+    background: #ffd6e8;
+    color: #6b2c4a;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    scroll-margin-top: 100px;
+  }
+
+  header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 0.75rem;
+  }
+
+  header p {
+    color: #7a3a55;
+    font-weight: 500;
+  }
+
+  .intro {
+    max-width: 750px;
+    margin: 1.5rem auto 0;
+    font-weight: 400;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    background: #f8a5c2;
+    z-index: 1000;
+    box-shadow: 0 2px 6px rgba(248,165,194,0.4);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.85rem 1rem;
+    gap: 0.5rem 1.5rem;
+  }
+
+  nav a {
+    color: #6b2c4a;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: #ffffff;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+
+  section {
+    margin-bottom: 3.5rem;
+    scroll-margin-top: 100px;
+  }
+
+  section h2 {
+    font-size: 1.6rem;
+    color: #b84e76;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #ffe9a8;
+    padding-bottom: 0.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(224,122,158,0.15);
+    border: 1px solid #f5d6e2;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(224,122,158,0.25);
+  }
+
+  .card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card h3 {
+    color: #b84e76;
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+  }
+
+  .card p {
+    margin-bottom: 0.75rem;
+    color: #5a3a48;
+    font-size: 0.92rem;
+  }
+
+  .reflection-text {
+    border-top: 1px dashed #e9b6ca;
+    padding-top: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .video-wrap {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #fce4ec;
+    border-bottom: 3px solid #ffe9a8;
+  }
+
+  .video-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #b84e76;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-block;
+    background: #b84e76;
+    color: #ffffff;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    align-self: flex-start;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .card .btn {
+    margin-top: auto;
+  }
+
+  .btn:hover {
+    background: #ffe9a8;
+    color: #6b2c4a;
+  }
+
+  .group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .member {
+    background: #fffdf8;
+    padding: 1.25rem;
+    border-radius: 8px;
+    border-left: 4px solid #ffe9a8;
+    box-shadow: 0 2px 8px rgba(255,214,232,0.5);
+  }
+
+  .member strong {
+    display: block;
+    color: #b84e76;
+    margin-bottom: 0.4rem;
+  }
+
+  .member span {
+    font-size: 0.85rem;
+    color: #8a5a6a;
+    font-weight: 600;
+  }
+
+  .member p {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .problem {
+    background: #fff5d9;
+    border-left: 4px solid #e07a9e;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .problem h3 {
+    color: #b84e76;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .skill-tag {
+    background: #ffe9a8;
+    color: #6b2c4a;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .reflection-box {
+    background: #fffdf8;
+    padding: 1.5rem;
+    border-left: 4px solid #f8a5c2;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(255,214,232,0.5);
+  }
+
+  .resources-list {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .resources-list li {
+    margin-bottom: 0.5rem;
+  }
+
+  .resources-list a {
+    color: #b84e76;
+    text-decoration: none;
+  }
+
+  .resources-list a:hover {
+    text-decoration: underline;
+  }
+
+  .acknowledgement {
+    background: #fff5d9;
+    padding: 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+
+  footer {
+    background: #e07a9e;
+    color: #ffffff;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+  }
+
+  footer p {
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+    }
+
+    nav a {
+      font-size: 0.8rem;
+    }
+
+    section h2 {
+      font-size: 1.3rem;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav aria-label="Main navigation">
+  <ul>
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#group">GROUP MEMBERS</a></li>
+    <li><a href="#projects">PROJECTS</a></li>
+    <li><a href="#reflection">REFLECTION</a></li>
+    <li><a href="#skills">SKILLS</a></li>
+    <li><a href="#resources">RESOURCES</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+
+<header id="home">
+
+  <h1>SECURE PROGRAMMING E-PORTFOLIO</h1>
+
+  <p>TTTN3133 — SECURE PROGRAMMING</p>
+
+  <p>GROUP 5: MENDONIA</p>
+
+  <p>INSTRUCTOR: TS. DR. NUR HANIS SABRINA</p>
+
+  <div class="intro">
+    Secure programming is the practice of developing software
+    that protects systems and user data from security vulnerabilities.
+    This e-portfolio presents my learning journey and group project,
+    focusing on secure coding, vulnerability analysis and security
+    mitigation based on the CIA Triad and OWASP security guidelines.
+  </div>
+
+</header>
+
+<main>
+
+  <!-- GROUP MEMBERS -->
+
+  <section id="group">
+
+    <h2>GROUP MEMBERS</h2>
+
+    <div class="group-grid">
+
+      <div class="member">
+
+        <strong>HANIS NABIHAH BINTI MOHD JAINI</strong>
+
+        <span>MATRIC: A220969 — GROUP LEADER</span>
+
+        <p>
+          Led the group, assigned tasks and coordinated
+          project progress.
+        </p>
+
+      </div>
+
+      <div class="member">
+
+        <strong>DYAN BINTI AZIZOL</strong>
+
+        <span>MATRIC: A216805 — TEAM MEMBER</span>
+
+        <p>
+          Developed the code and fixed errors during
+          implementation.
+        </p>
+
+      </div>
+
+      <div class="member">
+
+        <strong>NUR AMALIA MARSYA BINTI MOHD EFFANDI</strong>
+
+        <span>MATRIC: A216645 — TEAM MEMBER</span>
+
+        <p>
+          Tested the application and reported issues
+          identified during security verification.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <h2>PROJECTS</h2>
+
+    <div class="project-links">
+
+      <a class="btn"
+         href="YOUR_MAIN_GITHUB_REPOSITORY_URL"
+         target="_blank"
+         rel="noopener noreferrer">
+        MAIN REPOSITORY ON GITHUB
+      </a>
+
+    </div>
+
+    <div class="problem">
+
+      <h3>
+        CASE STUDY 3: EDUCAMPUS INTEGRATED STUDENT
+        PORTAL &amp; GRADE ROSTER ENGINE
+      </h3>
+
+      <p>
+        <strong>Problem Statement:</strong>
+        EduCampus is an academic web application that contains
+        six security vulnerabilities affecting the confidentiality,
+        integrity and availability of academic information.
+        This project aims to identify these vulnerabilities and
+        implement appropriate secure coding practices to improve
+        the security of the application.
+      </p>
+
+    </div>
+
+    <div class="grid">
+
+      <!-- FLAW 1 -->
+
+      <article class="card">
+
+        <div class="video-wrap">
+
+          <iframe
+            src="https://www.youtube.com/embed/SWVMzoijAwA"
+            title="Flaw 1: Stored XSS Demonstration"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="card-body">
+
+          <h3>FLAW 1: STORED CROSS-SITE SCRIPTING (XSS)</h3>
+
+          <p>
+            Demonstration of a stored XSS vulnerability in the
+            discussion forum and its mitigation using HTML
+            output encoding and input validation.
+          </p>
+
+          <p class="reflection-text">
+            <strong>Reflection:</strong>
+            I learned that storing user input in a database
+            does not automatically make it safe. Proper output
+            encoding is important to ensure that user-generated
+            content is displayed as text rather than executable code.
+          </p>
+
+          <a class="btn"
+             href="YOUR_FLAW_1_GITHUB_URL"
+             target="_blank"
+             rel="noopener noreferrer">
+            VIEW ON GITHUB
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- FLAW 2 -->
+
+      <article class="card">
+
+        <div class="video-wrap">
+
+          <iframe
+            src="https://www.youtube.com/embed/Hx82KewqaSc"
+            title="Flaw 2: Session Fixation and No Timeout"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="card-body">
+
+          <h3>FLAW 2: SESSION FIXATION AND NO TIMEOUT</h3>
+
+          <p>
+            Demonstration of insecure session management and
+            its mitigation through session ID regeneration
+            and a 15-minute inactivity timeout.
+          </p>
+
+          <p class="reflection-text">
+            <strong>Reflection:</strong>
+            I learned that successful authentication alone
+            is insufficient to protect user sessions.
+            Session regeneration and inactivity timeouts
+            help reduce the risk of unauthorised access.
+          </p>
+
+          <a class="btn"
+             href="YOUR_FLAW_2_GITHUB_URL"
+             target="_blank"
+             rel="noopener noreferrer">
+            VIEW ON GITHUB
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- FLAW 3 -->
+
+      <article class="card">
+
+        <div class="video-wrap">
+
+          <iframe
+            src="https://www.youtube.com/embed/REmDfaSCB8Y"
+            title="Flaw 3: Unrestricted Upload and Path Traversal"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+        <div class="card-body">
+
+          <h3>FLAW 3: UNRESTRICTED FILE UPLOAD AND PATH TRAVERSAL</h3>
+
+          <p>
+            Demonstration of insecure file upload handling
+            and its mitigation using file validation,
+            secure filename generation and private storage.
+          </p>
+
+          <p class="reflection-text">
+            <strong>Reflection:</strong>
+            I learned that uploaded files and filenames
+            should never be trusted directly. File validation,
+            path containment and secure storage are important
+            for protecting the application and its data.
+          </p>
+
+          <a class="btn"
+             href="YOUR_FLAW_3_GITHUB_URL"
+             target="_blank"
+             rel="noopener noreferrer">
+            VIEW ON GITHUB
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- FLAW 4 -->
+
+      <article class="card">
+
+        <div class="video-wrap">
+
+          <!-- Replace this placeholder with the Flaw 4 iframe -->
+
+          <div class="video-placeholder">
+            Video Coming Soon
+          </div>
+
+        </div>
+
+        <div class="card-body">
+
+          <h3>FLAW 4: STACK TRACE LEAKAGE AND LOG FORGING</h3>
+
+          <p>
+            Demonstration of insecure error handling and
+            simulated unsafe logging, followed by mitigation
+            using input validation, generic error messages
+            and secure logging practices.
+          </p>
+
+          <p class="reflection-text">
+            <strong>Reflection:</strong>
+            I learned that error messages can expose sensitive
+            system information if they are not handled properly.
+            Secure logging and generic error responses help
+            protect internal information and maintain log integrity.
+          </p>
+
+          <a class="btn"
+             href="YOUR_FLAW_4_GITHUB_URL"
+             target="_blank"
+             rel="noopener noreferrer">
+            VIEW ON GITHUB
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- FLAW 5 -->
+
+      <article class="card">
+
+        <div class="video-wrap">
+
+          <!-- Replace this placeholder with the Flaw 5 iframe -->
+
+          <div class="video-placeholder">
+            Video Coming Soon
+          </div>
+
+        </div>
+
+        <div class="card-body">
+
+          <h3>FLAW 5: SQL INJECTION IN GRADE ANALYTICS</h3>
+
+          <p>
+            Demonstration of an SQL injection vulnerability
+            in the grade analytics feature and its mitigation
+            using PreparedStatement and input validation.
+          </p>
+
+          <p class="reflection-text">
+            <strong>Reflection:</strong>
+            I learned the importance of separating user input
+            from SQL query structures. Parameterised queries
+            and proper input validation help protect academic
+            records from unauthorised access.
+          </p>
+
+          <a class="btn"
+             href="YOUR_FLAW_5_GITHUB_URL"
+             target="_blank"
+             rel="noopener noreferrer">
+            VIEW ON GITHUB
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- FLAW 6 -->
+
+      <article class="card">
+
+        <div class="video-wrap">
+
+          <!-- Replace this placeholder with the Flaw 6 iframe -->
+
+          <div class="video-placeholder">
+            Video Coming Soon
+          </div>
+
+        </div>
+
+        <div class="card-body">
+
+          <h3>FLAW 6: HARDCODED DATABASE CREDENTIALS</h3>
+
+          <p>
+            Demonstration of the security risks associated
+            with hardcoded database credentials and their
+            mitigation using environment variables.
+          </p>
+
+          <p class="reflection-text">
+            <strong>Reflection:</strong>
+            I learned that compiling source code does not
+            automatically protect sensitive credentials.
+            Environment variables help reduce credential
+            exposure and improve secret management.
+          </p>
+
+          <a class="btn"
+             href="YOUR_FLAW_6_GITHUB_URL"
+             target="_blank"
+             rel="noopener noreferrer">
+            VIEW ON GITHUB
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- REFLECTION -->
+
+  <section id="reflection">
+
+    <h2>REFLECTION &amp; LEARNING JOURNEY</h2>
+
+    <div class="reflection-box">
+
+      <p>
+        Throughout this Secure Programming course, I gained
+        a better understanding of how insecure coding practices
+        can affect the confidentiality, integrity and availability
+        of software systems. The EduCampus project allowed me
+        to apply security concepts through practical vulnerability
+        analysis, secure code implementation and security testing.
+        I also learned the importance of identifying security
+        weaknesses early in the software development process.
+        This experience improved my technical skills,
+        problem-solving abilities and teamwork while encouraging
+        me to develop more secure and reliable applications
+        in the future.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h2>SKILLS &amp; TECH STACK</h2>
+
+    <div class="skills-list">
+
+      <span class="skill-tag">JAVA</span>
+      <span class="skill-tag">JAKARTA SERVLETS</span>
+      <span class="skill-tag">HTML</span>
+      <span class="skill-tag">CSS</span>
+      <span class="skill-tag">JDBC</span>
+      <span class="skill-tag">H2 DATABASE</span>
+      <span class="skill-tag">APACHE TOMCAT</span>
+      <span class="skill-tag">ECLIPSE IDE</span>
+      <span class="skill-tag">GIT &amp; GITHUB</span>
+      <span class="skill-tag">SEMGREP</span>
+      <span class="skill-tag">OWASP TOP 10</span>
+      <span class="skill-tag">STRIDE THREAT MODELLING</span>
+      <span class="skill-tag">INPUT VALIDATION</span>
+      <span class="skill-tag">OUTPUT ENCODING</span>
+      <span class="skill-tag">SECURE SESSION MANAGEMENT</span>
+      <span class="skill-tag">SECURE FILE UPLOAD</span>
+      <span class="skill-tag">SECURE LOGGING</span>
+      <span class="skill-tag">SQL INJECTION PREVENTION</span>
+      <span class="skill-tag">ENVIRONMENT VARIABLES</span>
+
+    </div>
+
+  </section>
+
+  <!-- RESOURCES -->
+
+  <section id="resources">
+
+    <h2>RESOURCES</h2>
+
+    <ul class="resources-list">
+
+      <li>
+        <a href="https://owasp.org/Top10/2021/"
+           target="_blank"
+           rel="noopener noreferrer">
+          OWASP Top 10 (2021)
+        </a>
+        — Web application security guidelines.
+      </li>
+
+      <li>
+        <a href="https://cheatsheetseries.owasp.org/"
+           target="_blank"
+           rel="noopener noreferrer">
+          OWASP Cheat Sheet Series
+        </a>
+        — Secure coding practices.
+      </li>
+
+      <li>
+        <a href="https://cwe.mitre.org/"
+           target="_blank"
+           rel="noopener noreferrer">
+          MITRE Common Weakness Enumeration (CWE)
+        </a>
+        — Software vulnerability classification.
+      </li>
+
+      <li>
+        <a href="https://tomcat.apache.org/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Apache Tomcat
+        </a>
+        — Java web application server.
+      </li>
+
+      <li>
+        <a href="https://www.h2database.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          H2 Database Engine
+        </a>
+        — Embedded relational database.
+      </li>
+
+      <li>
+        <a href="https://semgrep.dev/docs/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Semgrep Documentation
+        </a>
+        — Static application security testing.
+      </li>
+
+      <li>
+        <a href="https://docs.oracle.com/en/java/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Java Documentation
+        </a>
+        — Java programming reference.
+      </li>
+
+    </ul>
+
+    <div class="acknowledgement">
+
+      <strong>ACKNOWLEDGEMENT &amp; AI USAGE</strong>
+
+      <p style="margin-top: 0.5rem;">
+        AI tools were used to assist with code suggestions,
+        debugging, security explanations and the development
+        of this e-portfolio. The group members were responsible
+        for reviewing the generated content, verifying the
+        implementation and documenting the security testing results.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>
+    &copy; 2026 NUR AMALIA MARSYA BINTI MOHD EFFANDI (A216645)
+  </p>
+
+  <p>
+    GROUP 5: MENDONIA | TTTN3133 SECURE PROGRAMMING
+  </p>
+
+  <p>
+    FACULTY OF INFORMATION SCIENCE AND TECHNOLOGY
+  </p>
+
+  <p>UNIVERSITI KEBANGSAAN MALAYSIA</p>
+
+</footer>
+
+</body>
+</html>
